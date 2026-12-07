@@ -7,96 +7,193 @@
     <title>Tarık Yıldırım - Şehir Plancısı</title>
     <meta name="description"
         content="Şehir Plancısı, Kentsel Dönüşüm ve Stratejik Planlama Uzmanı, Lider ve Vizyoner Yönetici">
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="canonical" href="https://tarikyildirim.org/">
+    <meta name="theme-color" content="#09090A">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="profile">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:url" content="https://tarikyildirim.org/">
+    <meta property="og:title" content="Tarık Yıldırım - Şehir Plancısı">
+    <meta property="og:description"
+        content="Şehir Plancısı, Kentsel Dönüşüm ve Stratejik Planlama Uzmanı, Lider ve Vizyoner Yönetici">
+    <meta property="og:image" content="https://tarikyildirim.org/logo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/jpeg" href="assets/icon-192.jpg">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.jpg">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#2563eb">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Tarık Yıldırım">
+
+    <link rel="preload" as="image" href="logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        /* Intro perdesi oturum başına bir kez oynar */
+        try {
+            if (sessionStorage.getItem('ty-intro')) document.documentElement.classList.add('no-intro');
+            sessionStorage.setItem('ty-intro', '1');
+        } catch (e) { }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tarık Yıldırım",
+        "url": "https://tarikyildirim.org/",
+        "image": "https://tarikyildirim.org/logo.jpg",
+        "jobTitle": "Yüksek Şehir Plancısı",
+        "description": "Kentsel Dönüşüm ve Stratejik Planlama Uzmanı",
+        "email": "mailto:info@tarikyildirim.org",
+        "telephone": "+904422351112",
+        "address": { "@type": "PostalAddress", "addressLocality": "Erzurum", "addressCountry": "TR" },
+        "worksFor": { "@type": "Organization", "name": "Planer Şehir Planlama Mim. Müh. A.Ş." },
+        "sameAs": [
+            "https://www.linkedin.com/in/tar%C4%B1k-yildirim-4819aa153/",
+            "https://www.facebook.com/tariky87",
+            "https://www.instagram.com/tarikyildirim___/"
+        ]
+    }
+    </script>
 </head>
 
 <body>
+    <a class="skip-link" href="#about">İçeriğe geç</a>
+
+    <!-- Intro -->
+    <div class="curtain" aria-hidden="true"><span>T · Y</span></div>
+
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <img src="logo.jpg" alt="Logo" class="logo-img">
-                <span class="logo-text">Tarık Yıldırım</span>
-            </div>
-            <ul class="nav-menu" id="nav-menu">
-                <li class="nav-item">
-                    <a href="#home" class="nav-link">Ana Sayfa</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#about" class="nav-link">Hakkımda</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#vision" class="nav-link">Vizyon</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#experience" class="nav-link">Deneyim</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#academic" class="nav-link">Akademik</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#values" class="nav-link">Değerler</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#contact" class="nav-link">İletişim</a>
-                </li>
+    <header class="nav" id="navbar">
+        <nav class="nav-inner" aria-label="Ana menü">
+            <a href="#home" class="brand">
+                <img src="assets/avatar-96.jpg" alt="Logo" width="40" height="40">
+                <span>Tarık Yıldırım</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nl">Ana Sayfa</a></li>
+                <li><a href="#about" class="nl">Hakkımda</a></li>
+                <li><a href="#vision" class="nl">Vizyon</a></li>
+                <li><a href="#experience" class="nl">Deneyim</a></li>
+                <li><a href="#academic" class="nl">Akademik</a></li>
+                <li><a href="#values" class="nl">Değerler</a></li>
+                <li><a href="#contact" class="nl">İletişim</a></li>
             </ul>
-            <div class="hamburger" id="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+            <button class="menu-btn" id="menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false"
+                aria-controls="mobile-menu">
+                <span></span><span></span>
+            </button>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+            <a href="#home">Ana Sayfa</a>
+            <a href="#about">Hakkımda</a>
+            <a href="#vision">Vizyon</a>
+            <a href="#experience">Deneyim</a>
+            <a href="#academic">Akademik</a>
+            <a href="#values">Değerler</a>
+            <a href="#contact">İletişim</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="plan" aria-hidden="true">
+                <svg class="plan-base" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+                    <g class="plan-outline"></g>
+                    <g class="plan-lit"></g>
+                    <g class="plan-contours"></g>
+                </svg>
+                <div class="plan-spot">
+                    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+                        <g class="plan-spot-g"></g>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="hero-img">
+                <img src="logo.jpg" alt="Tarık Yıldırım" width="1564" height="2048" fetchpriority="high">
+            </div>
+
+            <div class="container hero-content">
+                <p class="mono hero-coords"><span class="rule"></span>39.9055° K — 41.2658° D · Erzurum</p>
+                <h1 class="hero-name">
+                    <span class="ln"><span class="d1">Tarık</span></span>
+                    <span class="ln"><span class="d2">Yıldırım</span></span>
+                </h1>
+                <div class="hero-bottom">
+                    <div>
+                        <p class="hero-title d3">Yüksek Şehir Plancısı</p>
+                        <p class="hero-title hero-title--sub d4">Kentsel Dönüşüm ve Stratejik Planlama Uzmanı</p>
+                        <div class="hero-actions d5">
+                            <a href="#about" class="btn btn-light">Keşfet <svg aria-hidden="true" width="16" height="16"
+                                    viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></a>
+                            <a href="#contact" class="btn btn-ghost">İletişim</a>
+                        </div>
+                    </div>
+                    <a href="#about" class="scroll-cue" aria-label="Aşağı kaydır"><span></span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Planer Şehir Planlama Mim. Müh. A.Ş. – Kurucu ve Yönetim Kurulu Başkanı<i></i></span>
+                <span>Mahkemelerde Bilirkişilik Görevi<i></i></span>
+                <span>TMMOB Şehir Plancıları Odası Erzurum İl Temsilcisi<i></i></span>
+                <span>ETSO – Mimarlar ve Mühendisler Komite Başkanı<i></i></span>
+                <span>ETSO – Sosyal Diyalog Paydaşları ve Ortak Akıl Platformu Üyesi<i></i></span>
+                <span>Palandöken Belediye Meclis Üyesi – İmar Komisyonu Başkanı<i></i></span>
+                <span>Planer Şehir Planlama Mim. Müh. A.Ş. – Kurucu ve Yönetim Kurulu Başkanı<i></i></span>
+                <span>Mahkemelerde Bilirkişilik Görevi<i></i></span>
+                <span>TMMOB Şehir Plancıları Odası Erzurum İl Temsilcisi<i></i></span>
+                <span>ETSO – Mimarlar ve Mühendisler Komite Başkanı<i></i></span>
+                <span>ETSO – Sosyal Diyalog Paydaşları ve Ortak Akıl Platformu Üyesi<i></i></span>
+                <span>Palandöken Belediye Meclis Üyesi – İmar Komisyonu Başkanı<i></i></span>
             </div>
         </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="hero-image">
-                    <div class="image-wrapper">
-                        <img src="logo.jpg" alt="Tarık Yıldırım" class="hero-profile-image">
+        <!-- About Section -->
+        <section id="about" class="section container">
+            <div class="eyebrow rv"><span class="eyebrow-n">01</span><span class="eyebrow-rule"></span><span>Profesyonel Kimliğim</span></div>
+            <h2 class="section-title rv">Hakkımda</h2>
+            <div class="about-grid">
+                <div class="about-side">
+                    <div class="about-sticky rv">
+                        <h3 class="about-name">Tarık Yıldırım kimdir?</h3>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-number"><span class="num" style="--to:13" aria-hidden="true">13</span><em>+</em><span class="sr-only">13+</span></div>
+                                <div class="stat-label mono">Yıl Deneyim</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number"><span class="num" style="--to:70" aria-hidden="true">70</span><em>+</em><span class="sr-only">70+</span></div>
+                                <div class="stat-label mono">Proje</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number"><em>+</em><span class="num" style="--to:300" aria-hidden="true">300</span><span class="sr-only">+300</span></div>
+                                <div class="stat-label mono">MW Enerji</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
-                <div class="hero-text">
-                    <h1 class="hero-name">Tarık Yıldırım</h1>
-                    <p class="hero-title">Yüksek Şehir Plancısı</p>
-                    <p class="hero-title">Kentsel Dönüşüm ve Stratejik Planlama Uzmanı</p>
-
-                    <div class="hero-actions">
-                        <a href="#about" class="btn btn-primary">Keşfet</a>
-                        <a href="#contact" class="btn btn-secondary">İletişim</a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">🤵 Hakkımda</h2>
-                <p class="section-subtitle">Profesyonel Kimliğim</p>
-            </div>
-            <div class="about-content">
                 <div class="about-text">
-                    <h3 class="about-name">Tarık Yıldırım kimdir?</h3>
-                    <p class="about-description">
-                        Tarık Yıldırım; kökleri Erzurum’un kadim kültürüne dayanan, şehircilik ve kamu yönetimi
+                    <p class="lead rv">Tarık Yıldırım; kökleri Erzurum’un kadim kültürüne dayanan, şehircilik ve kamu yönetimi
                         disipliniyle yoğrulmuş, ilkeli duruşu mesleki başarısının teminatı olan bir stratejist ve iş
-                        insanıdır.
-                        <br><br>
-                        Şehir ve Bölge Planlama lisans eğitimini, Erzurum’un kentsel gelişimi üzerine yaptığı yüksek
+                        insanıdır.</p>
+                    <p class="rv">Şehir ve Bölge Planlama lisans eğitimini, Erzurum’un kentsel gelişimi üzerine yaptığı yüksek
                         lisans çalışmalarıyla taçlandırmış; akademik birikimini 13 yılı aşkın süredir sahada imar ve
                         kentsel dönüşüm projelerine dönüştürmüştür. 10 yıldır yönetimini
                         sürdürdüğü kendi planlama ofisi çatısı altında; bugün itibarıyla 70’ten fazla stratejik projeyi
@@ -104,427 +201,344 @@
                         Siyasi yolculuğunu; ideolojik kalıplar veya geleneksel çıkar odakları üzerinden değil, uzmanlık,
                         liyakat ve memleket sevdası ekseninde inşa etmiştir. Kamusal sorumluluk aldığı her kulvarda;
                         şahsi menfaatleri reddeden, hukukun üstünlüğünü ve toplum vicdanını her türlü hesabın üstünde
-                        tutan sarsılmaz bir çizgiyi temsil etmektedir.
-                        <br><br>
-                        Bugün ulaştığı nokta, sadece bir kariyer durağı değil; şehirlerin geleceğini bilimle planlamak,
+                        tutan sarsılmaz bir çizgiyi temsil etmektedir.</p>
+                    <p class="rv">Bugün ulaştığı nokta, sadece bir kariyer durağı değil; şehirlerin geleceğini bilimle planlamak,
                         kamunun güvenini liyakatle onarmak ve siyasetin ahlaki zeminini yeniden güçlendirmek için
                         konulan bir iradedir. Bu platform; teknik birikimin toplumsal sorumluluğa, bireysel başarının
-                        ise büyük bir Türkiye idealine dönüşme kararlılığıdır.
-                    </p>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-item">
-                        <div class="stat-number">13+</div>
-                        <div class="stat-label">Yıl Deneyim</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">70+</div>
-                        <div class="stat-label">Proje</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">+300</div>
-                        <div class="stat-label">MW Enerji</div>
-                    </div>
+                        ise büyük bir Türkiye idealine dönüşme kararlılığıdır.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Vision Section -->
-    <section id="vision" class="vision">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">🧭 Vizyon ve Yaklaşım</h2>
-                <p class="section-subtitle">Şehirlerin Geleceğini Şekillendiren Anlayış</p>
-            </div>
-            <div class="vision-content">
-                <div class="vision-overview">
-                    <div class="vision-quote-simple">
-                        <span class="vision-quote-mark">“</span>
-                        <p>Şehirleri yalnız bugünün değil, geleceğin ihtiyaçları için planlamak.</p>
-                    </div>
-                    <div class="vision-description">
-                        <p>Modern şehirler, yapılar ve yolların ötesinde; insan, doğa ve teknoloji arasındaki hassas
+        <!-- Vision Section -->
+        <section id="vision" class="vision">
+            <div class="section container">
+                <div class="eyebrow rv"><span class="eyebrow-n">02</span><span class="eyebrow-rule"></span><span>Şehirlerin Geleceğini Şekillendiren Anlayış</span></div>
+                <h2 class="section-title rv">Vizyon ve Yaklaşım</h2>
+                <blockquote class="vision-quote">
+                    <span class="qmark" aria-hidden="true">“</span>
+                    <span class="word">Şehirleri </span><span class="word">yalnız </span><span class="word">bugünün </span><span class="word">değil, </span><span class="word">geleceğin </span><span class="word">ihtiyaçları </span><span class="word">için </span><span class="word">planlamak.</span>
+                </blockquote>
+                <div class="vision-grid">
+                    <div class="vision-text">
+                        <p class="rv">Modern şehirler, yapılar ve yolların ötesinde; insan, doğa ve teknoloji arasındaki hassas
                             dengeyle var olur. Bu nedenle planlama kararlarım, kentin yaşayan ekosistemini koruyan uzun
                             vadeli bir bakış açısına dayanır.</p>
-                        <p>Benim vizyonum; kentleri çevresel, ekonomik ve sosyal açıdan güçlendiren, aynı zamanda kamu,
+                        <p class="rv">Benim vizyonum; kentleri çevresel, ekonomik ve sosyal açıdan güçlendiren, aynı zamanda kamu,
                             özel sektör ve toplumun ortak akılla buluştuğu modeller geliştirmektir. Her proje, bir
                             kentin karakterini yeniden yorumlamak ve yaşam kalitesini artırmak için bir fırsattır.</p>
-                        <p>Planlama yalnızca imar çizmek değil; kentleri dirençli, kapsayıcı ve sürdürülebilir kılacak
+                        <p class="rv">Planlama yalnızca imar çizmek değil; kentleri dirençli, kapsayıcı ve sürdürülebilir kılacak
                             stratejik adımları bugünden atmaktır.</p>
                     </div>
-                </div>
-                <div class="vision-highlight">
-                    <h3>Türkiye İçin Yol Haritası</h3>
-                    <p>Hedefim, Erzurum'dan başlayarak Türkiye genelinde akılcı, yenilikçi ve çevreyle barışık
-                        şehircilik anlayışını yaygınlaştırmak; planlamayı yalnız bir meslek değil, geleceğe yön veren
-                        bir vizyon aracı haline getirmektir.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">⚙ Profesyonel Deneyim</h2>
-                <p class="section-subtitle">Mesleki Uzmanlığım ve Liderlik Deneyimim</p>
-            </div>
-            <div class="experience-content">
-                <div class="experience-text">
-                </div>
-                <div class="experience-timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-summary">
-                            <div class="timeline-period">2015 – Günümüz</div>
-                            <h3 class="timeline-title">Planer Şehir Planlama Mim. Müh. A.Ş. – Kurucu ve Yönetim Kurulu
-                                Başkanı</h3>
+                    <div class="roadmap rv">
+                        <div class="beam" aria-hidden="true"></div>
+                        <div class="roadmap-inner">
+                            <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+                                <circle cx="22" cy="22" r="20" />
+                                <path d="M22 6v6M22 32v6M6 22h6M32 22h6" />
+                                <path d="M27 17l-3 7-7 3 3-7z" />
+                            </svg>
+                            <h3>Türkiye İçin Yol Haritası</h3>
+                            <p>Hedefim, Erzurum'dan başlayarak Türkiye genelinde akılcı, yenilikçi ve çevreyle barışık
+                                şehircilik anlayışını yaygınlaştırmak; planlamayı yalnız bir meslek değil, geleceğe yön veren
+                                bir vizyon aracı haline getirmektir.</p>
                         </div>
-                        <div class="timeline-details">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section container">
+            <div class="eyebrow rv"><span class="eyebrow-n">03</span><span class="eyebrow-rule"></span><span>Mesleki Uzmanlığım ve Liderlik Deneyimim</span></div>
+            <h2 class="section-title rv">Profesyonel Deneyim</h2>
+            <div class="timeline">
+                <div class="timeline-line" aria-hidden="true"><div class="timeline-fill"></div></div>
+                <ol class="timeline-list">
+                    <li class="tl-item rv is-open">
+                        <span class="tl-dot" aria-hidden="true"></span>
+                        <button type="button" class="tl-head" aria-expanded="true" aria-controls="tl-1">
+                            <span class="tl-period mono">2015 – Günümüz</span>
+                            <span class="tl-title">Planer Şehir Planlama Mim. Müh. A.Ş. – Kurucu ve Yönetim Kurulu Başkanı</span>
+                            <span class="tl-plus" aria-hidden="true"></span>
+                        </button>
+                        <div class="tl-body" id="tl-1"><div>
                             <p>Sürdürülebilir şehircilik vizyonuyla kurduğum planlama bürosu, yenilenebilir enerji (RES
                                 &amp; GES) projeleri, kentsel dönüşüm ve stratejik planlama alanlarında ulusal ölçekte
                                 yenilikçi çözümler üretmektedir. Amaç; kentlerin geleceğini, çevreyle uyumlu ve
                                 toplumsal fayda odaklı projelerle yeniden şekillendirmektir.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-summary">
-                            <div class="timeline-period">2021 – Günümüz</div>
-                            <h3 class="timeline-title">Mahkemelerde Bilirkişilik Görevi</h3>
-                        </div>
-                        <div class="timeline-details">
+                        </div></div>
+                    </li>
+                    <li class="tl-item rv">
+                        <span class="tl-dot" aria-hidden="true"></span>
+                        <button type="button" class="tl-head" aria-expanded="false" aria-controls="tl-2">
+                            <span class="tl-period mono">2021 – Günümüz</span>
+                            <span class="tl-title">Mahkemelerde Bilirkişilik Görevi</span>
+                            <span class="tl-plus" aria-hidden="true"></span>
+                        </button>
+                        <div class="tl-body" id="tl-2"><div>
                             <p>Şehir planlama, imar uygulamaları ve kentsel dönüşüm alanlarında uzman görüşler sunarak,
                                 adaletin teknik doğrulukla buluşmasına katkı sağlamaktayım. Bu görev, mesleki bilgi
                                 birikimimi kamu yararına ve şeffaf bir süreç yönetimine hizmet ettirmektedir.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-summary">
-                            <div class="timeline-period">2022 – 2024</div>
-                            <h3 class="timeline-title">TMMOB Şehir Plancıları Odası Erzurum İl Temsilcisi</h3>
-                        </div>
-                        <div class="timeline-details">
+                        </div></div>
+                    </li>
+                    <li class="tl-item rv">
+                        <span class="tl-dot" aria-hidden="true"></span>
+                        <button type="button" class="tl-head" aria-expanded="false" aria-controls="tl-3">
+                            <span class="tl-period mono">2022 – 2024</span>
+                            <span class="tl-title">TMMOB Şehir Plancıları Odası Erzurum İl Temsilcisi</span>
+                            <span class="tl-plus" aria-hidden="true"></span>
+                        </button>
+                        <div class="tl-body" id="tl-3"><div>
                             <p>Meslektaş dayanışmasını güçlendiren, yerel ölçekte planlama politikalarına yön veren bir
                                 temsilcilik anlayışıyla çalıştım. Bu süreçte hedefim; Erzurum'un planlama vizyonuna
                                 sürdürülebilirlik, katılımcılık ve bilimsel temelli karar süreçlerini kazandırmaktı.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-summary">
-                            <div class="timeline-period">2022 – Günümüz</div>
-                            <h3 class="timeline-title">ETSO – Mimarlar ve Mühendisler Komite Başkanı</h3>
-                        </div>
-                        <div class="timeline-details">
+                        </div></div>
+                    </li>
+                    <li class="tl-item rv">
+                        <span class="tl-dot" aria-hidden="true"></span>
+                        <button type="button" class="tl-head" aria-expanded="false" aria-controls="tl-4">
+                            <span class="tl-period mono">2022 – Günümüz</span>
+                            <span class="tl-title">ETSO – Mimarlar ve Mühendisler Komite Başkanı</span>
+                            <span class="tl-plus" aria-hidden="true"></span>
+                        </button>
+                        <div class="tl-body" id="tl-4"><div>
                             <p>Kentin teknik potansiyelini bir araya getiren bu görevde, mühendislik ve mimarlık
                                 disiplinleri arasında iş birliği kültürünü güçlendirmeye odaklandım. Amacım; şehirlerin
                                 ekonomik, sosyal ve mekânsal kalkınmasında ortak akıl ve bilimsel yaklaşımı birleştiren
                                 çözümler üretmek.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-summary">
-                            <div class="timeline-period">2022 – Günümüz</div>
-                            <h3 class="timeline-title">ETSO – Sosyal Diyalog Paydaşları ve Ortak Akıl Platformu Üyesi
-                            </h3>
-                        </div>
-                        <div class="timeline-details">
+                        </div></div>
+                    </li>
+                    <li class="tl-item rv">
+                        <span class="tl-dot" aria-hidden="true"></span>
+                        <button type="button" class="tl-head" aria-expanded="false" aria-controls="tl-5">
+                            <span class="tl-period mono">2022 – Günümüz</span>
+                            <span class="tl-title">ETSO – Sosyal Diyalog Paydaşları ve Ortak Akıl Platformu Üyesi</span>
+                            <span class="tl-plus" aria-hidden="true"></span>
+                        </button>
+                        <div class="tl-body" id="tl-5"><div>
                             <p>Kamu, özel sektör ve sivil toplumun ortak hedefler doğrultusunda hareket ettiği bir
                                 vizyon geliştirme platformunda aktif görev almaktayım. Katkım; sürdürülebilir kalkınma
                                 ilkeleri doğrultusunda Erzurum'un geleceğine yön verecek stratejik öneriler sunmak.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-summary">
-                            <div class="timeline-period">2024 – Günümüz</div>
-                            <h3 class="timeline-title">Palandöken Belediye Meclis Üyesi – İmar Komisyonu Başkanı</h3>
-                        </div>
-                        <div class="timeline-details">
+                        </div></div>
+                    </li>
+                    <li class="tl-item rv">
+                        <span class="tl-dot" aria-hidden="true"></span>
+                        <button type="button" class="tl-head" aria-expanded="false" aria-controls="tl-6">
+                            <span class="tl-period mono">2024 – Günümüz</span>
+                            <span class="tl-title">Palandöken Belediye Meclis Üyesi – İmar Komisyonu Başkanı</span>
+                            <span class="tl-plus" aria-hidden="true"></span>
+                        </button>
+                        <div class="tl-body" id="tl-6"><div>
                             <p>Kentsel gelişim kararlarının geleceğe dönük vizyonla şekillenmesi için görev yapmaktayım.
                                 Bu pozisyonda amacım; teknik doğruluk, kamu yararı ve sürdürülebilir planlama ilkeleri
                                 çerçevesinde şehir yönetimine stratejik katkı sunmaktır.</p>
-                        </div>
-                    </div>
+                        </div></div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Academic Section -->
+        <section id="academic" class="academic">
+            <div class="section container">
+                <div class="eyebrow rv"><span class="eyebrow-n">04</span><span class="eyebrow-rule"></span><span>Bilgi Paylaşımı ve Farkındalık Yaratma</span></div>
+                <h2 class="section-title section-title--narrow rv">Akademik ve Sektörel Katkılar</h2>
+                <div class="cards">
+                    <article class="card rv">
+                        <div class="card-top"><span class="card-n mono">01</span><span class="tag mono">Seminer</span></div>
+                        <h3>Yüksek Lisans Semineri (05/2013)</h3>
+                        <p class="card-strong"><strong>"Erzurum İli Kent İçi Ulaşım Planlamasında Raylı
+                                Sistem Kullanılabilirliğinin Araştırılması"</strong></p>
+                        <p>Kentsel ulaşımda çevre dostu ve sürdürülebilir
+                            alternatiflerin değerlendirildiği bu seminerde, Erzurum'un geleceğine yönelik raylı
+                            sistem vizyonunu teknik, ekonomik ve mekânsal boyutlarıyla ele aldım. Amaç; kent içi
+                            ulaşımı modern, verimli ve yaşanabilir bir sisteme dönüştürmek için bilimsel temelli
+                            öneriler sunmaktı.</p>
+                    </article>
+                    <article class="card rv">
+                        <div class="card-top"><span class="card-n mono">02</span><span class="tag mono">Tez</span></div>
+                        <h3>Yüksek Lisans Tezi (09/2019)</h3>
+                        <p class="card-strong"><strong>“Dönüşüme Bağlı Sürdürülebilir Planlama
+                                Yaklaşımlarının Değerlendirilmesi; Erzurum Örneği”</strong></p>
+                        <p>Kentsel dönüşüm süreçlerinde sürdürülebilirlik ilkelerini
+                            odağa alan bu çalışma, Erzurum kentinin mekânsal geleceğine dair stratejik bir planlama
+                            yaklaşımı geliştirmiştir. Tez, kentlerin dönüşümünü yalnız fiziksel değil, sosyal ve
+                            çevresel boyutlarıyla da ele alan bütüncül bir vizyonu ortaya koymaktadır.</p>
+                    </article>
+                    <article class="card rv">
+                        <div class="card-top"><span class="card-n mono">03</span></div>
+                        <h3>Her Yönüyle Kentsel Dönüşüm ve Akıllı Şehir Zirvesi (11/2022) –
+                            Katılımcı</h3>
+                        <p>Kentlerin dijitalleşme, veri yönetimi ve akıllı altyapı
+                            sistemleriyle yeniden şekillendiği bu zirvede, sürdürülebilir kentsel dönüşümün yeni
+                            nesil planlama teknikleriyle nasıl bütünleşebileceğine dair deneyim paylaşımında
+                            bulundum.</p>
+                    </article>
+                    <article class="card rv">
+                        <div class="card-top"><span class="card-n mono">04</span></div>
+                        <h3>Sürdürülebilir Kalkınma Amaçlarına Yönelik Strateji ve Eylem
+                            Planı Çalıştayı (05/2023) – Katılımcı</h3>
+                        <p>Birleşmiş Milletler Sürdürülebilir Kalkınma Hedefleri
+                            doğrultusunda şehirlerin sosyal, çevresel ve ekonomik boyutlarda dengeli büyümesini
+                            destekleyen stratejilerin geliştirilmesine katkı sundum. Vizyonum; şehirlerin yalnız
+                            bugünü değil, geleceği de planlayan kapsayıcı yaşam alanlarına dönüşmesidir.</p>
+                    </article>
+                    <article class="card rv">
+                        <div class="card-top"><span class="card-n mono">05</span></div>
+                        <h3>2025 Turizm Başkenti Erzurum Çalıştayı (07/2023) – Katılımcı</h3>
+                        <p>Erzurum'un kültürel mirası, doğal potansiyelleri ve turizm
+                            altyapısının bütüncül planlama anlayışıyla geliştirilmesini amaçlayan bu çalıştayda,
+                            şehir kimliği ve mekânsal planlama ilişkisine yönelik öneriler sundum. Amacım;
+                            Erzurum'un turizmde sadece bir destinasyon değil, sürdürülebilir bir marka şehir haline
+                            gelmesine katkı sağlamaktı.</p>
+                    </article>
+                    <article class="card rv">
+                        <div class="card-top"><span class="card-n mono">06</span></div>
+                        <h3>Kamu Yönetimi Bölümü Toplumsal Katkı Alanlarının Belirlenmesi
+                            Çalıştayı (08/2023) – Katılımcı</h3>
+                        <p>Kamu, üniversite ve özel sektörün ortak üretim kapasitesini
+                            artırmaya yönelik bu platformda, kent planlamasında toplumsal faydayı önceleyen iş
+                            birliklerinin önemini vurguladım.</p>
+                    </article>
+                    <article class="card card--featured rv">
+                        <div class="card-top"><span class="card-n mono">07</span><span class="tag mono">Konuşmacı</span></div>
+                        <h3>2034’e Doğru Erzurum Çalıştayı Strateji Rehberi (01/2024) –
+                            Konuşmacı</h3>
+                        <p>Erzurum’un 10 yıllık kentsel gelişim vizyonunu belirlemeye
+                            yönelik bu çalıştayda, sürdürülebilir büyüme, yenilenebilir enerji planlaması ve akıllı
+                            şehir yaklaşımlarını temel alan stratejik öneriler sundum.</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Academic Section -->
-    <section id="academic" class="academic">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">🎓 Akademik ve Sektörel Katkılar</h2>
-                <p class="section-subtitle">Bilgi Paylaşımı ve Farkındalık Yaratma</p>
-            </div>
-            <div class="academic-content">
-                <div class="academic-activities">
-                    <div class="activity-item">
-                        <div class="activity-icon">
-                            <i class="fas fa-chalkboard-teacher"></i>
-                        </div>
-                        <div class="activity-content">
-                            <h3 class="activity-title">Yüksek Lisans Semineri (05/2013)</h3>
-                            <p class="activity-description"><strong>"Erzurum İli Kent İçi Ulaşım Planlamasında Raylı
-                                    Sistem Kullanılabilirliğinin Araştırılması"</strong></p>
-                            <p class="activity-description">Kentsel ulaşımda çevre dostu ve sürdürülebilir
-                                alternatiflerin değerlendirildiği bu seminerde, Erzurum'un geleceğine yönelik raylı
-                                sistem vizyonunu teknik, ekonomik ve mekânsal boyutlarıyla ele aldım. Amaç; kent içi
-                                ulaşımı modern, verimli ve yaşanabilir bir sisteme dönüştürmek için bilimsel temelli
-                                öneriler sunmaktı.</p>
-                        </div>
-                    </div>
-                    <div class="activity-item">
-                        <div class="activity-icon">
-                            <i class="fas fa-book-open"></i>
-                        </div>
-                        <div class="activity-content">
-                            <h3 class="activity-title">Yüksek Lisans Tezi (09/2019)</h3>
-                            <p class="activity-description"><strong>“Dönüşüme Bağlı Sürdürülebilir Planlama
-                                    Yaklaşımlarının Değerlendirilmesi; Erzurum Örneği”</strong></p>
-                            <p class="activity-description">Kentsel dönüşüm süreçlerinde sürdürülebilirlik ilkelerini
-                                odağa alan bu çalışma, Erzurum kentinin mekânsal geleceğine dair stratejik bir planlama
-                                yaklaşımı geliştirmiştir. Tez, kentlerin dönüşümünü yalnız fiziksel değil, sosyal ve
-                                çevresel boyutlarıyla da ele alan bütüncül bir vizyonu ortaya koymaktadır.</p>
-                        </div>
-                    </div>
-                    <div class="activity-item">
-                        <div class="activity-icon">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <div class="activity-content">
-                            <h3 class="activity-title">Her Yönüyle Kentsel Dönüşüm ve Akıllı Şehir Zirvesi (11/2022) –
-                                Katılımcı</h3>
-                            <p class="activity-description">Kentlerin dijitalleşme, veri yönetimi ve akıllı altyapı
-                                sistemleriyle yeniden şekillendiği bu zirvede, sürdürülebilir kentsel dönüşümün yeni
-                                nesil planlama teknikleriyle nasıl bütünleşebileceğine dair deneyim paylaşımında
-                                bulundum.</p>
-                        </div>
-                    </div>
-                    <div class="activity-item">
-                        <div class="activity-icon">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <div class="activity-content">
-                            <h3 class="activity-title">Sürdürülebilir Kalkınma Amaçlarına Yönelik Strateji ve Eylem
-                                Planı Çalıştayı (05/2023) – Katılımcı</h3>
-                            <p class="activity-description">Birleşmiş Milletler Sürdürülebilir Kalkınma Hedefleri
-                                doğrultusunda şehirlerin sosyal, çevresel ve ekonomik boyutlarda dengeli büyümesini
-                                destekleyen stratejilerin geliştirilmesine katkı sundum. Vizyonum; şehirlerin yalnız
-                                bugünü değil, geleceği de planlayan kapsayıcı yaşam alanlarına dönüşmesidir.</p>
-                        </div>
-                    </div>
-                    <div class="activity-item">
-                        <div class="activity-icon">
-                            <i class="fas fa-landmark"></i>
-                        </div>
-                        <div class="activity-content">
-                            <h3 class="activity-title">2025 Turizm Başkenti Erzurum Çalıştayı (07/2023) – Katılımcı</h3>
-                            <p class="activity-description">Erzurum'un kültürel mirası, doğal potansiyelleri ve turizm
-                                altyapısının bütüncül planlama anlayışıyla geliştirilmesini amaçlayan bu çalıştayda,
-                                şehir kimliği ve mekânsal planlama ilişkisine yönelik öneriler sundum. Amacım;
-                                Erzurum'un turizmde sadece bir destinasyon değil, sürdürülebilir bir marka şehir haline
-                                gelmesine katkı sağlamaktı.</p>
-                        </div>
-                    </div>
-                    <div class="activity-item">
-                        <div class="activity-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <div class="activity-content">
-                            <h3 class="activity-title">Kamu Yönetimi Bölümü Toplumsal Katkı Alanlarının Belirlenmesi
-                                Çalıştayı (08/2023) – Katılımcı</h3>
-                            <p class="activity-description">Kamu, üniversite ve özel sektörün ortak üretim kapasitesini
-                                artırmaya yönelik bu platformda, kent planlamasında toplumsal faydayı önceleyen iş
-                                birliklerinin önemini vurguladım.</p>
-                        </div>
-                    </div>
-                    <div class="activity-item">
-                        <div class="activity-icon">
-                            <i class="fas fa-lightbulb"></i>
-                        </div>
-                        <div class="activity-content">
-                            <h3 class="activity-title">2034’e Doğru Erzurum Çalıştayı Strateji Rehberi (01/2024) –
-                                Konuşmacı</h3>
-                            <p class="activity-description">Erzurum’un 10 yıllık kentsel gelişim vizyonunu belirlemeye
-                                yönelik bu çalıştayda, sürdürülebilir büyüme, yenilenebilir enerji planlaması ve akıllı
-                                şehir yaklaşımlarını temel alan stratejik öneriler sundum.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Values Section -->
-    <section id="values" class="values">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">🤝 Değerlerim</h2>
-                <p class="section-subtitle">Çalışmalarımın Temelini Oluşturan İlkeler</p>
-            </div>
-            <div class="values-content">
-                <figure class="values-citation">
-                    <blockquote>
-                        Başarı, yalnızca bilgiyle değil; etik, vizyon ve sorumlulukla inşa edilir.
-                    </blockquote>
-                    <figcaption>
-                        Profesyonel yolculuğumda benimsediğim temel değerler, hem kişisel hem kurumsal duruşumun
-                        rehberidir.
-                    </figcaption>
-                </figure>
-                <div class="values-grid">
-                    <div class="value-item">
-                        <div class="value-icon">
-                            <i class="fas fa-handshake"></i>
-                        </div>
-                        <h3 class="value-title">1. Güven</h3>
-                        <p class="value-description">Tüm ilişkilerimde ve projelerde şeffaf, adil ve güven temelli bir
+        <!-- Values Section -->
+        <section id="values" class="section container">
+            <div class="eyebrow rv"><span class="eyebrow-n">05</span><span class="eyebrow-rule"></span><span>Çalışmalarımın Temelini Oluşturan İlkeler</span></div>
+            <h2 class="section-title rv">Değerlerim</h2>
+            <figure class="values-citation">
+                <blockquote>
+                    <span class="word">Başarı, </span><span class="word">yalnızca </span><span class="word">bilgiyle </span><span class="word">değil; </span><span class="word">etik, </span><span class="word">vizyon </span><span class="word">ve </span><span class="word">sorumlulukla </span><span class="word">inşa </span><span class="word">edilir.</span>
+                </blockquote>
+                <figcaption class="rv">
+                    Profesyonel yolculuğumda benimsediğim temel değerler, hem kişisel hem kurumsal duruşumun
+                    rehberidir.
+                </figcaption>
+            </figure>
+            <div class="values-grid">
+                <div class="value rv">
+                    <span class="value-n" aria-hidden="true">01</span>
+                    <div>
+                        <h3>1. Güven</h3>
+                        <p>Tüm ilişkilerimde ve projelerde şeffaf, adil ve güven temelli bir
                             yaklaşımı esas alırım. Çünkü kentleri inşa etmek kadar güven inşa etmek de önemlidir.</p>
                     </div>
-                    <div class="value-item">
-                        <div class="value-icon">
-                            <i class="fas fa-flask"></i>
-                        </div>
-                        <h3 class="value-title">2. Bilimsel Yaklaşım</h3>
-                        <p class="value-description">Her karar, veriye dayalı analizler ve akademik bilgiyle
+                </div>
+                <div class="value rv">
+                    <span class="value-n" aria-hidden="true">02</span>
+                    <div>
+                        <h3>2. Bilimsel Yaklaşım</h3>
+                        <p>Her karar, veriye dayalı analizler ve akademik bilgiyle
                             desteklenmelidir. Planlama, sezgiyle değil bilimle yön bulur.</p>
                     </div>
-                    <div class="value-item">
-                        <div class="value-icon">
-                            <i class="fas fa-seedling"></i>
-                        </div>
-                        <h3 class="value-title">3. Sürdürülebilirlik</h3>
-                        <p class="value-description">Bugünün çözümleri yarının sorunlarını doğurmamalıdır. Enerji, çevre
-                            ve şehircilik alanında uzun vadeli, çevreyle uyumlu stratejiler üretmek en temel ilkemdir.
-                        </p>
+                </div>
+                <div class="value rv">
+                    <span class="value-n" aria-hidden="true">03</span>
+                    <div>
+                        <h3>3. Sürdürülebilirlik</h3>
+                        <p>Bugünün çözümleri yarının sorunlarını doğurmamalıdır. Enerji, çevre
+                            ve şehircilik alanında uzun vadeli, çevreyle uyumlu stratejiler üretmek en temel ilkemdir.</p>
                     </div>
-                    <div class="value-item">
-                        <div class="value-icon">
-                            <i class="fas fa-eye"></i>
-                        </div>
-                        <h3 class="value-title">4. Katılımcılık ve Ortak Akıl</h3>
-                        <p class="value-description">Kentlerin geleceğini yalnızca uzmanlar değil, kentlilerle birlikte
+                </div>
+                <div class="value rv">
+                    <span class="value-n" aria-hidden="true">04</span>
+                    <div>
+                        <h3>4. Katılımcılık ve Ortak Akıl</h3>
+                        <p>Kentlerin geleceğini yalnızca uzmanlar değil, kentlilerle birlikte
                             planlamak gerekir. Bu nedenle toplumun her kesiminin sürece dahil olduğu katılımcı planlama
                             kültürünü savunurum.</p>
                     </div>
-                    <div class="value-item">
-                        <div class="value-icon">
-                            <i class="fas fa-hands-helping"></i>
-                        </div>
-                        <h3 class="value-title">5. Sosyal Sorumluluk</h3>
-                        <p class="value-description">Planlama yalnız teknik bir iş değildir; aynı zamanda insan odaklı
-                            bir sorumluluktur. Her projede, toplumun refahını ve yaşam kalitesini artırmayı hedeflerim.
-                        </p>
+                </div>
+                <div class="value rv">
+                    <span class="value-n" aria-hidden="true">05</span>
+                    <div>
+                        <h3>5. Sosyal Sorumluluk</h3>
+                        <p>Planlama yalnız teknik bir iş değildir; aynı zamanda insan odaklı
+                            bir sorumluluktur. Her projede, toplumun refahını ve yaşam kalitesini artırmayı hedeflerim.</p>
                     </div>
-                    <div class="value-item">
-                        <div class="value-icon">
-                            <i class="fas fa-rocket"></i>
-                        </div>
-                        <h3 class="value-title">6. Yenilik ve Vizyoner Düşünce</h3>
-                        <p class="value-description">Değişen dünya koşullarında kentleri yönetmek, ancak yenilikçi
+                </div>
+                <div class="value rv">
+                    <span class="value-n" aria-hidden="true">06</span>
+                    <div>
+                        <h3>6. Yenilik ve Vizyoner Düşünce</h3>
+                        <p>Değişen dünya koşullarında kentleri yönetmek, ancak yenilikçi
                             fikirlerle mümkündür. Yeni teknolojiler, dijital dönüşüm ve yeşil enerji çözümleri benim
                             için birer araç değil, geleceğin şehirlerinin temelleridir.</p>
                     </div>
-                    <div class="value-item">
-                        <div class="value-icon">
-                            <i class="fas fa-balance-scale"></i>
-                        </div>
-                        <h3 class="value-title">7. Kamu Yararı Odaklılık</h3>
-                        <p class="value-description">Tüm çalışmalarımda önceliğim, bireysel çıkarlar değil, toplumun
+                </div>
+                <div class="value rv">
+                    <span class="value-n" aria-hidden="true">07</span>
+                    <div>
+                        <h3>7. Kamu Yararı Odaklılık</h3>
+                        <p>Tüm çalışmalarımda önceliğim, bireysel çıkarlar değil, toplumun
                             ortak faydasıdır. Bu duruş, hem özel sektörde hem kamusal görevlerde tüm kararlarımın
                             pusulasıdır.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">📞 İletişim</h2>
-                <p class="section-subtitle">Birlikte Çalışalım</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>E-posta</h3>
-                            <p>info@tarikyidirim.org</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Telefon</h3>
-                            <p>+90 (442) 235 11 12</p>
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="section container">
+                <div class="eyebrow rv"><span class="eyebrow-n">06</span><span class="eyebrow-rule"></span><span>Birlikte Çalışalım</span></div>
+                <h2 class="section-title section-title--xl rv">İletişim</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <a class="contact-item rv" href="mailto:info@tarikyildirim.org">
+                            <span class="contact-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="16" height="12" rx="1" /><path d="M2 5l8 6 8-6" /></svg></span>
+                            <span><span class="contact-label mono">E-posta</span><span class="contact-value">info@tarikyildirim.org</span></span>
+                        </a>
+                        <a class="contact-item rv" href="tel:+904422351112">
+                            <span class="contact-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 2h3l1.5 4-2 1.5a10 10 0 004.5 4.5l1.5-2 4 1.5v3a2 2 0 01-2 2A15 15 0 013 4a2 2 0 012-2z" /></svg></span>
+                            <span><span class="contact-label mono">Telefon</span><span class="contact-value">+90 (442) 235 11 12</span></span>
+                        </a>
+                        <div class="contact-item rv">
+                            <span class="contact-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 18s6-5.5 6-10a6 6 0 10-12 0c0 4.5 6 10 6 10z" /><circle cx="10" cy="8" r="2" /></svg></span>
+                            <span><span class="contact-label mono">Adres</span><span class="contact-value">Erzurum / TÜRKİYE</span></span>
                         </div>
                     </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
+                    <form class="form rv" id="contact-form" novalidate>
+                        <label><span class="sr-only">Adınız Soyadınız</span>
+                            <input type="text" name="name" class="fi" placeholder="Adınız Soyadınız" autocomplete="name" required></label>
+                        <label><span class="sr-only">E-posta Adresiniz</span>
+                            <input type="email" name="email" class="fi" placeholder="E-posta Adresiniz" autocomplete="email" required></label>
+                        <label class="span-2"><span class="sr-only">Konu</span>
+                            <input type="text" name="subject" class="fi" placeholder="Konu" required></label>
+                        <label class="span-2"><span class="sr-only">Mesajınız</span>
+                            <textarea name="message" class="fi" placeholder="Mesajınız" rows="5" required></textarea></label>
+                        <div class="span-2 form-actions">
+                            <button type="submit" class="btn btn-light">Mesaj Gönder <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button>
+                            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
                         </div>
-                        <div class="contact-details">
-                            <h3>Adres</h3>
-                            <p>Erzurum / TÜRKİYE</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <form class="form">
-                        <div class="form-group">
-                            <input type="text" class="form-input" placeholder="Adınız Soyadınız" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" class="form-input" placeholder="E-posta Adresiniz" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" class="form-input" placeholder="Konu" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea class="form-input form-textarea" placeholder="Mesajınız" rows="5"
-                                required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full">Mesaj Gönder</button>
                     </form>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-text">
-                    <p>&copy; 2025 Tarık Yıldırım. Tüm hakları saklıdır.</p>
+            <!-- Footer -->
+            <footer class="footer container">
+                <p>&copy; 2025 Tarık Yıldırım. Tüm hakları saklıdır.</p>
+                <div class="socials">
+                    <a href="https://www.linkedin.com/in/tar%C4%B1k-yildirim-4819aa153/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.64 4.74 6.07v5.38h-4v-4.77c0-1.14-.02-2.6-1.58-2.6-1.6 0-1.84 1.24-1.84 2.52v4.85h-4z" /></svg></a>
+                    <a href="https://www.facebook.com/tariky87" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0014.3 4.3c-2.3 0-3.8 1.4-3.8 3.96v2.24H8v3h2.5V21z" /></svg></a>
+                    <a href="https://www.instagram.com/tarikyildirim___/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" /></svg></a>
                 </div>
-                <div class="footer-social">
-                    <a href="https://www.linkedin.com/in/tar%C4%B1k-yildirim-4819aa153/" class="social-link"
-                        target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.facebook.com/tariky87" class="social-link" target="_blank" rel="noopener"><i
-                            class="fab fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/tarikyildirim___/" class="social-link" target="_blank"
-                        rel="noopener"><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
+            </footer>
+        </section>
+    </main>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 
 </html>
