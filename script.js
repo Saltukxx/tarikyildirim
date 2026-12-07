@@ -110,8 +110,17 @@
         function setMenu(open) {
             btn.setAttribute('aria-expanded', String(open));
             btn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
-            menu.hidden = !open;
+            menu.classList.toggle('is-open', open);
+            menu.setAttribute('aria-hidden', String(!open));
+            menu.inert = !open;
+            doc.classList.toggle('menu-open', open);
+            nav.classList.remove('is-hidden');
         }
+
+        // Close the menu if the viewport grows past the mobile breakpoint
+        window.matchMedia('(min-width: 961px)').addEventListener('change', function (e) {
+            if (e.matches) setMenu(false);
+        });
 
         btn.addEventListener('click', function () {
             setMenu(btn.getAttribute('aria-expanded') !== 'true');
@@ -120,7 +129,7 @@
             if (e.target.closest('a')) setMenu(false);
         });
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && !menu.hidden) {
+            if (e.key === 'Escape' && menu.classList.contains('is-open')) {
                 setMenu(false);
                 btn.focus();
             }
@@ -129,12 +138,12 @@
         var lastY = window.scrollY;
         window.addEventListener('scroll', function () {
             var y = window.scrollY;
-            var hide = y > lastY && y > 400 && menu.hidden;
+            var hide = y > lastY && y > 400 && !menu.classList.contains('is-open');
             nav.classList.toggle('is-hidden', hide);
             lastY = y;
         }, { passive: true });
 
-        var links = Array.prototype.slice.call(document.querySelectorAll('.nl'));
+        var links = Array.prototype.slice.call(document.querySelectorAll('.nl, .mm-links a'));
         if (!('IntersectionObserver' in window)) return;
         var spy = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -299,11 +308,132 @@
         }
     }
 
+
+    /* ------------------------------------------------------------------
+       Scroll-linked values: page progress (all sizes) and, on phones,
+       the hero's portrait drift / name split (--hp, 0 → 1)
+       ------------------------------------------------------------------ */
+    function initScrollLinked() {
+        var nav = document.getElementById('navbar');
+        var hero = document.querySelector('.hero');
+        var phone = window.matchMedia('(max-width: 960px)');
+        var ticking = false;
+
+        function update() {
+            var y = window.scrollY;
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            nav.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : 0);
+            if (hero) {
+                if (phone.matches && !reduceMotion) {
+                    var hp = Math.max(0, Math.min(1, y / hero.offsetHeight));
+                    hero.style.setProperty('--hp', hp.toFixed(4));
+                } else {
+                    hero.style.removeProperty('--hp');
+                }
+            }
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+    }
+
+    /* ------------------------------------------------------------------
+       Touch: the hero spotlight follows the finger, then resumes roaming
+       ------------------------------------------------------------------ */
+    function initTouchSpotlight() {
+        var hero = document.querySelector('.hero');
+        if (!hero || reduceMotion) return;
+        var resume = 0;
+
+        function move(e) {
+            var t = e.touches[0];
+            if (!t) return;
+            var r = hero.getBoundingClientRect();
+            hero.classList.add('is-touch');
+            hero.style.setProperty('--mx', (t.clientX - r.left) + 'px');
+            hero.style.setProperty('--my', (t.clientY - r.top) + 'px');
+            clearTimeout(resume);
+        }
+
+        function end() {
+            clearTimeout(resume);
+            resume = setTimeout(function () {
+                hero.classList.remove('is-touch');
+                hero.style.removeProperty('--mx');
+                hero.style.removeProperty('--my');
+            }, 1400);
+        }
+
+        hero.addEventListener('touchstart', move, { passive: true });
+        hero.addEventListener('touchmove', move, { passive: true });
+        hero.addEventListener('touchend', end, { passive: true });
+        hero.addEventListener('touchcancel', end, { passive: true });
+    }
+
+    /* ------------------------------------------------------------------
+       Phones: academic cards swipe carousel (current card + meter)
+       ------------------------------------------------------------------ */
+    function initCarousel() {
+        var track = document.querySelector('.cards');
+        var meter = document.querySelector('.cards-meter');
+        if (!track || !meter) return;
+        var cards = Array.prototype.slice.call(track.querySelectorAll('.card'));
+        var countEl = meter.querySelector('b');
+        var current = -1, ticking = false;
+
+        function update() {
+            ticking = false;
+            var left = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft || 0);
+            var best = 0, bestD = Infinity;
+            cards.forEach(function (c, i) {
+                var d = Math.abs(c.getBoundingClientRect().left - left);
+                if (d < bestD) { bestD = d; best = i; }
+            });
+            var maxScroll = track.scrollWidth - track.clientWidth;
+            var p = maxScroll > 0 ? track.scrollLeft / maxScroll : 0;
+            meter.style.setProperty('--cp', Math.max(1 / cards.length, p).toFixed(3));
+            if (track.scrollLeft > 24) meter.classList.add('is-done');
+            if (best === current) return;
+            current = best;
+            cards.forEach(function (c, i) { c.classList.toggle('is-current', i === best); });
+            countEl.textContent = ('0' + (best + 1)).slice(-2);
+        }
+
+        track.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+    }
+
+    /* ------------------------------------------------------------------
+       Touch devices: whatever sits in the middle of the screen gets the
+       hover treatment (value cards fill, timeline entries light up)
+       ------------------------------------------------------------------ */
+    function initFocusBand() {
+        if (!('IntersectionObserver' in window)) return;
+        if (!window.matchMedia('(hover: none)').matches) return;
+        var band = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                entry.target.classList.toggle('is-lit', entry.isIntersecting);
+            });
+        }, { rootMargin: '-42% 0px -42% 0px' });
+        document.querySelectorAll('.value, .tl-item').forEach(function (el) { band.observe(el); });
+    }
+
     buildPlan();
     initSpotlight();
     initNav();
     initReveal();
     initTimeline();
+    initScrollLinked();
+    initTouchSpotlight();
+    initCarousel();
+    initFocusBand();
     initForm();
     retireServiceWorker();
 })();

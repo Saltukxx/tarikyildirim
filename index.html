@@ -93,16 +93,25 @@
                 <span></span><span></span>
             </button>
         </nav>
-        <div class="mobile-menu" id="mobile-menu" hidden>
-            <a href="#home">Ana Sayfa</a>
-            <a href="#about">Hakkımda</a>
-            <a href="#vision">Vizyon</a>
-            <a href="#experience">Deneyim</a>
-            <a href="#academic">Akademik</a>
-            <a href="#values">Değerler</a>
-            <a href="#contact">İletişim</a>
-        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
     </header>
+
+    <!-- Mobile menu (full-screen overlay) -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+        <nav class="mm-links" aria-label="Mobil menü">
+            <a href="#home" style="--i:0"><span class="mm-n mono">01</span>Ana Sayfa</a>
+            <a href="#about" style="--i:1"><span class="mm-n mono">02</span>Hakkımda</a>
+            <a href="#vision" style="--i:2"><span class="mm-n mono">03</span>Vizyon</a>
+            <a href="#experience" style="--i:3"><span class="mm-n mono">04</span>Deneyim</a>
+            <a href="#academic" style="--i:4"><span class="mm-n mono">05</span>Akademik</a>
+            <a href="#values" style="--i:5"><span class="mm-n mono">06</span>Değerler</a>
+            <a href="#contact" style="--i:6"><span class="mm-n mono">07</span>İletişim</a>
+        </nav>
+        <div class="mm-foot" style="--i:7">
+            <a href="mailto:info@tarikyildirim.org">info@tarikyildirim.org</a>
+            <a href="tel:+904422351112">+90 (442) 235 11 12</a>
+        </div>
+    </div>
 
     <main>
         <!-- Hero Section -->
@@ -125,7 +134,6 @@
             </div>
 
             <div class="container hero-content">
-                <p class="mono hero-coords"><span class="rule"></span>39.9055° K — 41.2658° D · Erzurum</p>
                 <h1 class="hero-name">
                     <span class="ln"><span class="d1">Tarık</span></span>
                     <span class="ln"><span class="d2">Yıldırım</span></span>
@@ -409,6 +417,11 @@
                             yönelik bu çalıştayda, sürdürülebilir büyüme, yenilenebilir enerji planlaması ve akıllı
                             şehir yaklaşımlarını temel alan stratejik öneriler sundum.</p>
                     </article>
+                </div>
+                <div class="cards-meter" aria-hidden="true">
+                    <span class="cards-count mono"><b>01</b> / 07</span>
+                    <span class="cards-bar"><i></i></span>
+                    <span class="cards-hint mono">Kaydır</span>
                 </div>
             </div>
         </section>
